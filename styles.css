@@ -1,0 +1,1560 @@
+/* =========================================
+   1. BRAND COLOURS AND GLOBAL SETTINGS
+========================================= */
+
+:root {
+    --green: #075b2b;
+    --deep: #063d22;
+    --leaf: #16833b;
+    --gold: #e7bd17;
+    --ink: #17231b;
+    --muted: #68736b;
+    --cream: #f7f8f2;
+    --line: #e5e9e1;
+    --white: #ffffff;
+
+    --font: 'DM Sans', sans-serif;
+    --display: 'Manrope', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.wrap {
+    width: min(1180px, calc(100% - 48px));
+    margin: auto;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--display);
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+}
+
+h1 em,
+h2 em {
+    font-style: normal;
+    color: var(--gold);
+}
+
+
+/* =========================================
+   2. ANNOUNCEMENT BAR
+========================================= */
+
+.announcement {
+    min-height: 36px;
+    padding: 5px max(24px, calc((100% - 1180px) / 2));
+    background: var(--deep);
+    color: #e8f0e8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.announcement span:first-child {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+
+/* /* =========================================
+   3. HEADER AND NAVIGATION
+========================================= */
+
+.site-header {
+    min-height: 100px;
+    padding: 8px max(24px, calc((100% - 1180px) / 2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 3px 20px #102a1610;
+}
+
+/* Enlarged foundation logo */
+/* .brand img {
+    width: 194px;
+    height: 82px;
+    object-fit: contain;
+}  */
+
+/* =========================================
+   LARGE FOUNDATION BRAND LOGO
+========================================= */
+
+/* .site-header {
+    min-height: 125px;
+    padding: 8px max(30px, calc((100% - 1250px) / 2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+/* Main brand logo */
+ .brand {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    width: 250px;
+    height: 110px;
+}
+
+ .brand img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: left center;
+    display: block;
+} 
+
+/* Footer brand logo */
+/* .footer-brand img {
+    width: 220px;
+    height: 115px;
+    object-fit: contain;
+    object-position: left center;
+    background: #ffffff;
+    padding: 5px;
+    border-radius: 5px;
+} */
+
+/* Tablet */
+@media (max-width: 1000px) {
+    .site-header {
+        min-height: 110px;
+    }
+
+    .brand {
+        width: 215px;
+        height: 95px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+    .site-header {
+        min-height: 90px;
+        padding: 5px 17px;
+    }
+
+    .brand {
+        width: 190px;
+        height: 80px;
+    }
+
+    .main-nav {
+        top: 90px;
+    }
+
+    .footer-brand img {
+        width: 190px;
+        height: 100px;
+    }
+} 
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.main-nav>a:not(.nav-donate) {
+    position: relative;
+    color: #344139;
+}
+
+.main-nav>a:not(.nav-donate)::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -9px;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: 0.25s;
+}
+
+.main-nav>a:hover::after,
+.main-nav>a.active::after {
+    width: 100%;
+}
+
+.nav-donate {
+    background: var(--green);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.nav-donate span {
+    color: var(--gold);
+    margin-left: 8px;
+}
+
+/* Mobile menu button */
+.menu-toggle {
+    display: none;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   4. HERO SECTION
+========================================= */
+
+.hero {
+    min-height: 650px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--deep);
+}
+
+.hero-photo {
+    position: absolute;
+    inset: 0 0 0 34%;
+    background: url('assets/images/planting-portrait.webp') center 38% / cover no-repeat;
+}
+
+.hero-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+            #042e1c 0%,
+            #063d22f5 30%,
+            #063d22a6 55%,
+            #063d2230 100%);
+}
+
+.hero-content {
+    position: relative;
+    color: white;
+    padding: 65px 0;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--leaf);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.eyebrow.light {
+    color: #d6e7d7;
+}
+
+.eyebrow span {
+    width: 22px;
+    height: 2px;
+    background: var(--gold);
+}
+
+.hero h1 {
+    font-size: clamp(48px, 6vw, 76px);
+    max-width: 700px;
+    margin: 24px 0;
+    font-weight: 800;
+}
+
+.hero-copy {
+    max-width: 520px;
+    color: #e3ebe4;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+/* Reusable buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 15px 22px;
+    border: 0;
+    border-radius: 5px;
+    font: 700 14px var(--font);
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: #172313;
+}
+
+.btn-outline {
+    border: 1px solid #ffffff9c;
+    color: white;
+}
+
+.btn span {
+    font-size: 18px;
+}
+
+.hero-note {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 48px;
+}
+
+.avatar-stack {
+    display: flex;
+    padding-left: 5px;
+}
+
+.avatar-stack img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--deep);
+    margin-left: -5px;
+}
+
+.hero-note p {
+    display: grid;
+    line-height: 1.4;
+}
+
+.hero-note strong {
+    font-size: 14px;
+}
+
+.hero-note small {
+    font-size: 12px;
+    color: #c9d9ce;
+}
+
+/* Foundation identity badge */
+.hero-stamp {
+    position: absolute;
+    right: 6%;
+    bottom: 9%;
+    width: 116px;
+    height: 116px;
+    border: 1px solid #ffffff65;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: white;
+    transform: rotate(-12deg);
+}
+
+.hero-stamp>span {
+    font: 800 42px var(--display);
+    color: var(--gold);
+}
+
+.hero-stamp small {
+    font-size: 9px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+
+/* =========================================
+   5. IMPACT HIGHLIGHTS
+========================================= */
+
+.impact-strip {
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+}
+
+.impact-grid {
+    display: grid;
+    grid-template-columns: 1.25fr repeat(3, 1fr);
+    align-items: center;
+    padding: 40px 0;
+    gap: 25px;
+}
+
+.impact-intro h2 {
+    font-size: 30px;
+    margin-top: 10px;
+}
+
+.impact-intro h2 em {
+    color: var(--leaf);
+}
+
+.impact-item {
+    min-height: 90px;
+    border-left: 1px solid #dce4d9;
+    padding-left: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.impact-icon {
+    color: var(--leaf);
+    font-size: 27px;
+}
+
+.impact-item strong {
+    font: 700 17px var(--display);
+    margin: 7px 0 2px;
+}
+
+.impact-item small {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   6. GENERAL SECTION SPACING
+========================================= */
+
+.section {
+    padding-top: 105px;
+    padding-bottom: 105px;
+}
+
+
+/* =========================================
+   7. ABOUT US SECTION
+========================================= */
+
+.about-section {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    gap: 100px;
+    align-items: center;
+}
+
+.about-collage {
+    position: relative;
+    padding: 0 65px 45px 0;
+}
+
+.about-main {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.about-small {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 49%;
+    height: 210px;
+    object-fit: cover;
+    border: 9px solid white;
+    border-radius: 5px;
+}
+
+.collage-tag {
+    position: absolute;
+    left: -22px;
+    top: 35px;
+    background: var(--gold);
+    width: 102px;
+    height: 102px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--deep);
+    font-family: var(--display);
+    transform: rotate(-10deg);
+}
+
+.collage-tag b {
+    font-size: 15px;
+}
+
+.collage-tag span {
+    font-size: 13px;
+}
+
+.about-copy h2,
+.section-heading h2,
+.contact-intro h2 {
+    font-size: clamp(36px, 4vw, 50px);
+    margin: 17px 0 23px;
+}
+
+.about-copy h2 em,
+.section-heading h2 em,
+.contact-intro h2 em {
+    color: var(--leaf);
+}
+
+.about-copy p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.text-link {
+    display: inline-flex;
+    gap: 15px;
+    align-items: center;
+    margin-top: 13px;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 800;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 6px;
+}
+
+
+/* =========================================
+   8. PROGRAMMES SECTION
+========================================= */
+
+.programmes-section {
+    background: var(--cream);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 45px;
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    margin-bottom: 0;
+}
+
+.section-heading>p {
+    max-width: 390px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.programme-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.programme-card {
+    background: white;
+    border: 1px solid #e8ece6;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.programme-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px #0d3a1b10;
+}
+
+.programme-image {
+    height: 205px;
+    position: relative;
+    overflow: hidden;
+}
+
+.programme-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.programme-card:hover .programme-image img {
+    transform: scale(1.04);
+}
+
+.number {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.programme-body {
+    padding: 22px 19px;
+}
+
+.card-kicker {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--leaf);
+    font-weight: 800;
+}
+
+.programme-body h3 {
+    font-size: 20px;
+    margin: 10px 0;
+}
+
+.programme-body p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    min-height: 75px;
+}
+
+.programme-body a {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--green);
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding-top: 13px;
+}
+
+
+/* =========================================
+   9. FEATURED ENVIRONMENTAL STORY
+========================================= */
+
+.feature-band {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 430px;
+    background: var(--deep);
+    color: white;
+}
+
+.feature-image {
+    min-height: 430px;
+}
+
+.feature-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.feature-copy {
+    padding: 75px clamp(35px, 7vw, 110px);
+    align-self: center;
+}
+
+.feature-copy h2 {
+    font-size: clamp(42px, 5vw, 59px);
+    margin: 17px 0;
+}
+
+.feature-copy h2 em {
+    color: var(--gold);
+}
+
+.feature-copy p {
+    color: #d0ded3;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 460px;
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   10. PHOTO GALLERY
+========================================= */
+
+.stories-section {
+    padding-bottom: 100px;
+}
+
+.filter-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.filter {
+    border: 1px solid var(--line);
+    background: white;
+    border-radius: 30px;
+    padding: 11px 18px;
+    font: 600 13px var(--font);
+    color: #5f6b62;
+    cursor: pointer;
+}
+
+.filter.active,
+.filter:hover {
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 190px;
+    gap: 12px;
+}
+
+.gallery-card {
+    position: relative;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: #e4e9e1;
+    cursor: zoom-in;
+    text-align: left;
+}
+
+.gallery-card.tall {
+    grid-row: span 2;
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s;
+}
+
+.gallery-card:hover img {
+    transform: scale(1.06);
+}
+
+.gallery-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 34px 14px 13px;
+    color: white;
+    background: linear-gradient(transparent, #061d12c9);
+    font: 700 14px var(--display);
+}
+
+.gallery-caption small {
+    display: block;
+    font: 400 12px var(--font);
+    color: #dce8dd;
+    margin-top: 3px;
+}
+
+
+/* =========================================
+   11. VIDEO GALLERY
+========================================= */
+
+.video-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin: 60px 0 22px;
+}
+
+.video-heading h3 {
+    font-size: 30px;
+    margin: 8px 0 0;
+}
+
+.video-heading p {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.video-card {
+    background: var(--cream);
+    border: 1px solid var(--line);
+}
+
+.video-card video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #10251a;
+}
+
+.video-card p {
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 14px;
+    margin: 0;
+}
+
+
+/* =========================================
+   12. GET INVOLVED SECTION
+========================================= */
+
+.join-section {
+    background: var(--green);
+    color: white;
+    padding: 80px 0;
+}
+
+.join-wrap {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.join-wrap h2 {
+    font-size: clamp(38px, 4vw, 51px);
+    margin: 15px 0;
+}
+
+.join-wrap h2 em {
+    color: var(--gold);
+}
+
+.join-wrap>div:first-child p {
+    color: #d4e3d7;
+    font-size: 15px;
+    max-width: 400px;
+    line-height: 1.9;
+}
+
+.join-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.join-card {
+    background: #ffffff10;
+    border: 1px solid #ffffff30;
+    min-height: 170px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.2s;
+}
+
+.join-card:hover {
+    background: #ffffff20;
+}
+
+.join-card span {
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 800;
+}
+
+.join-card b {
+    font: 700 15px var(--display);
+    margin-top: 28px;
+}
+
+.join-card small {
+    color: #d2e2d6;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.join-card i {
+    font-style: normal;
+    color: var(--gold);
+    margin-top: auto;
+    text-align: right;
+    font-size: 19px;
+}
+
+
+/* =========================================
+   13. CONTACT SECTION
+========================================= */
+
+.contact-section {
+    display: grid;
+    grid-template-columns: 0.85fr 1fr;
+    gap: 100px;
+    align-items: start;
+}
+
+.contact-intro h2 {
+    font-size: 46px;
+}
+
+.contact-intro>p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 410px;
+}
+
+.social-handle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.social-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--cream);
+    color: var(--green);
+    font-weight: 800;
+}
+
+.social-handle b {
+    font-size: 13px;
+    margin-left: 5px;
+}
+
+/* Contact form design */
+.contact-form {
+    padding: 32px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+}
+
+.form-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--green);
+    margin-bottom: 23px;
+}
+
+.form-mark {
+    font-size: 26px;
+    color: var(--gold);
+}
+
+.contact-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    display: block;
+    width: 100%;
+    margin-top: 7px;
+    padding: 14px;
+    border: 1px solid #dfe5dc;
+    background: white;
+    border-radius: 3px;
+    font: 14px var(--font);
+    color: var(--ink);
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    border-color: var(--leaf);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.btn-green {
+    background: var(--green);
+    color: white;
+    width: 100%;
+    margin-top: 5px;
+}
+
+.form-note,
+.form-status {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+.form-status {
+    color: var(--green);
+    font-weight: 700;
+}
+
+
+/* =========================================
+   14. FOOTER
+========================================= */
+
+.footer {
+    background: #062d1b;
+    color: #eaf2eb;
+    padding-top: 60px;
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 1.4fr 0.7fr 0.8fr 1fr;
+    gap: 55px;
+    padding-bottom: 45px;
+}
+
+.footer-brand img {
+    width: 165px;
+    height: 90px;
+    object-fit: contain;
+    background: white;
+    border-radius: 3px;
+}
+
+.footer-brand p,
+.footer-news p {
+    font-size: 13px;
+    color: #b8cbbd;
+    line-height: 1.8;
+    max-width: 245px;
+    margin-top: 15px;
+}
+
+.footer-main>div:not(:first-child) {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-main b {
+    font: 700 15px var(--display);
+    margin-bottom: 8px;
+}
+
+.footer-main a:not(.text-link) {
+    font-size: 13px;
+    color: #c5d4c8;
+}
+
+.footer-main a:hover {
+    color: var(--gold);
+}
+
+.footer-news .text-link {
+    color: var(--gold);
+    align-self: flex-start;
+    border-color: #a78a16;
+}
+
+.footer-bottom {
+    border-top: 1px solid #ffffff25;
+    padding: 18px 0;
+    display: flex;
+    justify-content: space-between;
+    color: #a9bdad;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   15. IMAGE LIGHTBOX
+========================================= */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: #06150fee;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 35px;
+}
+
+.lightbox.open {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: min(100%, 1000px);
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.lightbox-close {
+    position: absolute;
+    right: 25px;
+    top: 15px;
+    border: 0;
+    background: none;
+    color: white;
+    font-size: 42px;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   16. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .main-nav {
+        gap: 14px;
+        font-size: 12px;
+    }
+
+    .brand img {
+        width: 165px;
+    }
+
+    .about-section {
+        gap: 55px;
+    }
+
+    .programme-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .programme-image {
+        height: 230px;
+    }
+
+    .contact-section {
+        gap: 50px;
+    }
+
+    .footer-main {
+        gap: 30px;
+    }
+}
+
+
+/* =========================================
+   17. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 760px) {
+
+    .wrap {
+        width: min(100% - 34px, 560px);
+    }
+
+    .announcement {
+        padding: 5px 17px;
+        font-size: 9px;
+    }
+
+    .announcement span:last-child {
+        max-width: 65%;
+        text-align: right;
+    }
+
+    .site-header {
+        min-height: 76px;
+        padding: 5px 17px;
+    }
+
+    .brand img {
+        width: 158px;
+        height: 64px;
+    }
+
+    /* Show the hamburger button on mobile */
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        border: 0;
+        background: none;
+        padding: 10px;
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 25px;
+        height: 2px;
+        background: var(--green);
+    }
+
+    /* Hide navigation until the menu button is clicked */
+    .main-nav {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 76px;
+        display: none;
+        background: white;
+        padding: 18px 22px 24px;
+        box-shadow: 0 15px 25px #0002;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .main-nav.open {
+        display: flex;
+    }
+
+    .main-nav>a {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .main-nav>a::after {
+        display: none;
+    }
+
+    .main-nav .nav-donate {
+        margin-top: 12px;
+        text-align: center;
+        padding: 13px;
+    }
+
+    /* Hero section on mobile */
+    .hero {
+        min-height: 690px;
+        align-items: flex-end;
+    }
+
+    .hero-photo {
+        inset: 0;
+        background-position: 58% center;
+    }
+
+    .hero-shade {
+        background: linear-gradient(0deg,
+                #042e1cf7 0%,
+                #063d22d9 44%,
+                #063d2240 100%);
+    }
+
+    .hero-content {
+        padding-top: 190px;
+        padding-bottom: 50px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .hero-copy {
+        font-size: 16px;
+    }
+
+    .hero-stamp {
+        right: 20px;
+        top: 25px;
+        width: 84px;
+        height: 84px;
+    }
+
+    .hero-stamp>span {
+        font-size: 31px;
+    }
+
+    .hero-stamp small {
+        font-size: 6px;
+    }
+
+    /* Impact section */
+    .impact-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+        padding: 28px 0;
+    }
+
+    .impact-intro {
+        grid-column: span 2;
+    }
+
+    .impact-intro h2 br {
+        display: none;
+    }
+
+    .impact-item {
+        padding-left: 15px;
+    }
+
+    /* General sections */
+    .section {
+        padding-top: 72px;
+        padding-bottom: 72px;
+    }
+
+    /* About section */
+    .about-section {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .about-collage {
+        padding-right: 38px;
+        padding-bottom: 35px;
+    }
+
+    .about-main {
+        height: 360px;
+    }
+
+    .about-small {
+        height: 155px;
+        border-width: 6px;
+    }
+
+    .collage-tag {
+        left: -7px;
+        top: 20px;
+        width: 80px;
+        height: 80px;
+    }
+
+    .collage-tag b {
+        font-size: 12px;
+    }
+
+    .collage-tag span {
+        font-size: 10px;
+    }
+
+    .about-copy h2,
+    .section-heading h2,
+    .contact-intro h2 {
+        font-size: 37px;
+    }
+
+    /* Programmes */
+    .section-heading {
+        display: block;
+    }
+
+    .section-heading>p {
+        margin-top: 20px;
+    }
+
+    .programme-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .programme-image {
+        height: 155px;
+    }
+
+    .programme-body {
+        padding: 15px 13px;
+    }
+
+    .programme-body h3 {
+        font-size: 17px;
+    }
+
+    .programme-body p {
+        font-size: 12px;
+        min-height: 90px;
+    }
+
+    /* Featured story */
+    .feature-band {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-image {
+        min-height: 270px;
+        height: 270px;
+    }
+
+    .feature-copy {
+        padding: 45px 24px 55px;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 155px;
+        gap: 8px;
+    }
+
+    .gallery-card.tall {
+        grid-row: span 2;
+    }
+
+    /* Videos */
+    .video-heading {
+        display: block;
+    }
+
+    .video-heading p {
+        margin-top: 12px;
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .video-card p {
+        font-size: 12px;
+        padding: 9px;
+    }
+
+    /* Get involved */
+    .join-wrap {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .join-section {
+        padding: 60px 0;
+    }
+
+    .join-actions {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .join-card {
+        min-height: 150px;
+    }
+
+    .join-card:last-child {
+        grid-column: span 2;
+    }
+
+    /* Contact */
+    .contact-section {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .contact-form {
+        padding: 23px;
+    }
+
+    /* Footer */
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px 22px;
+    }
+
+    .footer-brand {
+        grid-column: span 2;
+    }
+
+    .footer-bottom {
+        font-size: 10px;
+        gap: 15px;
+    }
+
+    .footer-bottom span:last-child {
+        text-align: right;
+    }
+}
+
+
+/* =========================================
+   18. VERY SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .hero h1 {
+        font-size: 41px;
+    }
+
+    .hero-actions {
+        flex-wrap: wrap;
+    }
+
+    .programme-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .programme-image {
+        height: 210px;
+    }
+
+    .programme-body p {
+        min-height: 0;
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .join-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .join-card:last-child {
+        grid-column: auto;
+    }
+}
