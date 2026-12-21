@@ -1,8 +1,8 @@
 /*
-==================================================
- FARHANA WELLBEING FOUNDATION
- WEBSITE JAVASCRIPT
-==================================================
+
+ (FARHANA WELLBEING FOUNDATION
+ WEBSITE JAVASCRIPT)
+
 
  This file controls the interactive features of
  the website.
@@ -18,9 +18,9 @@
 */
 
 
-// ================================================
+
 // 1. SELECT HTML ELEMENTS
-// ================================================
+
 
 // Navigation elements
 const menuToggle = document.querySelector('.menu-toggle');
@@ -42,9 +42,9 @@ const videoHeading = document.querySelector('.video-heading');
 const contactForm = document.getElementById('contactForm');
 
 
-// ================================================
-// 2. AUTOMATIC COPYRIGHT YEAR
-// ================================================
+
+// 2. (AUTOMATIC COPYRIGHT YEAR)
+
 
 /*
 This function automatically displays the current year
@@ -61,9 +61,9 @@ function updateCopyrightYear() {
 }
 
 
-// ================================================
-// 3. MOBILE NAVIGATION
-// ================================================
+
+// 3. (MOBILE NAVIGATION)
+
 
 /*
 This function opens and closes the mobile navigation
@@ -111,9 +111,9 @@ function closeMobileNavigation() {
 }
 
 
-// ================================================
-// 4. GALLERY FILTERING
-// ================================================
+
+// 4. (GALLERY FILTERING)
+
 
 /*
 This function filters gallery photographs.
@@ -166,9 +166,9 @@ function filterGallery(selectedFilter) {
 }
 
 
-// ================================================
-// 5. IMAGE LIGHTBOX
-// ================================================
+
+// 5. (IMAGE LIGHTBOX)
+
 
 /*
 This function opens a photograph in a large
@@ -209,9 +209,9 @@ function closeLightbox() {
 }
 
 
-// ================================================
+
 // 6. VIDEO GALLERY
-// ================================================
+
 
 /*
 This function creates video cards automatically.
@@ -303,9 +303,9 @@ function renderVideoGallery() {
 }
 
 
-// ================================================
-// 7. CONTACT FORM
-// ================================================
+
+// 7. (CONTACT FORM)
+
 
 /*
 This function validates the contact form.
@@ -391,9 +391,8 @@ function handleContactFormSubmit(event) {
 }
 
 
-// ================================================
-// 8. INITIALISE WEBSITE
-// ================================================
+
+// 8. (INITIALISE WEBSITE)
 
 /*
 This function connects all JavaScript functions
@@ -492,9 +491,8 @@ function initialiseWebsite() {
 }
 
 
-// ================================================
-// 9. START THE WEBSITE
-// ================================================
+
+// 9. (START THE WEBSITE)
 
 /*
 Wait until the HTML document is ready before

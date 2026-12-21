@@ -1,6 +1,4 @@
-/* =========================================
-   1. BRAND COLOURS AND GLOBAL SETTINGS
-========================================= */
+/*  BRAND COLOURS AND GLOBAL SETTINGS */
 
 :root {
     --green: #075b2b;
@@ -65,9 +63,7 @@ h2 em {
 }
 
 
-/* =========================================
-   2. ANNOUNCEMENT BAR
-========================================= */
+/* ANNOUNCEMENT BAR */
 
 .announcement {
     min-height: 36px;
@@ -89,9 +85,7 @@ h2 em {
 }
 
 
-/* /* =========================================
-   3. HEADER AND NAVIGATION
-========================================= */
+/* HEADER AND NAVIGATION */
 
 .site-header {
     min-height: 100px;
@@ -106,31 +100,8 @@ h2 em {
     box-shadow: 0 3px 20px #102a1610;
 }
 
-/* Enlarged foundation logo */
-/* .brand img {
-    width: 194px;
-    height: 82px;
-    object-fit: contain;
-}  */
-
-/* =========================================
-   LARGE FOUNDATION BRAND LOGO
-========================================= */
-
-/* .site-header {
-    min-height: 125px;
-    padding: 8px max(30px, calc((100% - 1250px) / 2));
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #ffffff;
-    position: sticky;
-    top: 0;
-    z-index: 50;
-}
-
 /* Main brand logo */
- .brand {
+.brand {
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -139,13 +110,13 @@ h2 em {
     height: 110px;
 }
 
- .brand img {
+.brand img {
     width: 100%;
     height: 100%;
     object-fit: contain;
     object-position: left center;
     display: block;
-} 
+}
 
 /* Footer brand logo */
 /* .footer-brand img {
@@ -190,7 +161,7 @@ h2 em {
         width: 190px;
         height: 100px;
     }
-} 
+}
 
 .main-nav {
     display: flex;
@@ -241,9 +212,7 @@ h2 em {
 }
 
 
-/* =========================================
-   4. HERO SECTION
-========================================= */
+/* HERO SECTION */
 
 .hero {
     min-height: 650px;
@@ -414,9 +383,7 @@ h2 em {
 }
 
 
-/* =========================================
-   5. IMPACT HIGHLIGHTS
-========================================= */
+/* IMPACT HIGHLIGHTS */
 
 .impact-strip {
     background: var(--cream);
@@ -465,9 +432,7 @@ h2 em {
 }
 
 
-/* =========================================
-   6. GENERAL SECTION SPACING
-========================================= */
+/* GENERAL SECTION SPACING */
 
 .section {
     padding-top: 105px;
@@ -475,9 +440,7 @@ h2 em {
 }
 
 
-/* =========================================
-   7. ABOUT US SECTION
-========================================= */
+/* ABOUT US SECTION */
 
 .about-section {
     display: grid;
@@ -567,9 +530,7 @@ h2 em {
 }
 
 
-/* =========================================
-   8. PROGRAMMES SECTION
-========================================= */
+/* PROGRAMMES SECTION */
 
 .programmes-section {
     background: var(--cream);
@@ -677,9 +638,7 @@ h2 em {
 }
 
 
-/* =========================================
-   9. FEATURED ENVIRONMENTAL STORY
-========================================= */
+/* FEATURED ENVIRONMENTAL STORY */
 
 .feature-band {
     display: grid;
@@ -722,9 +681,7 @@ h2 em {
 }
 
 
-/* =========================================
-   10. PHOTO GALLERY
-========================================= */
+/* PHOTO GALLERY */
 
 .stories-section {
     padding-bottom: 100px;
@@ -805,9 +762,7 @@ h2 em {
 }
 
 
-/* =========================================
-   11. VIDEO GALLERY
-========================================= */
+/* VIDEO GALLERY */
 
 .video-heading {
     display: flex;
@@ -854,9 +809,7 @@ h2 em {
 }
 
 
-/* =========================================
-   12. GET INVOLVED SECTION
-========================================= */
+/* GET INVOLVED SECTION */
 
 .join-section {
     background: var(--green);
@@ -933,9 +886,7 @@ h2 em {
 }
 
 
-/* =========================================
-   13. CONTACT SECTION
-========================================= */
+/* CONTACT SECTION */
 
 .contact-section {
     display: grid;
@@ -955,29 +906,58 @@ h2 em {
     max-width: 410px;
 }
 
+
+
+/* Social media icons */
 .social-handle {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-top: 35px;
     flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
 }
 
-.social-dot {
-    width: 32px;
-    height: 32px;
+.social-handle .social-link {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: var(--cream);
-    color: var(--green);
-    font-weight: 800;
+    color: #fff;
+    background: #075b2b;
+    text-decoration: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.social-handle .social-link:hover {
+    transform: translateY(-3px);
+    opacity: 0.88;
+}
+
+.social-handle .social-link svg {
+    width: 21px;
+    height: 21px;
+    display: block;
+    fill: currentColor;
+}
+
+.social-handle .linkedin {
+    background: #0a66c2;
+}
+
+.social-handle .tiktok {
+    background: #111;
+}
+
+.social-handle .facebook {
+    background: #1877f2;
 }
 
 .social-handle b {
-    font-size: 13px;
-    margin-left: 5px;
+    font-weight: 700;
 }
+
 
 /* Contact form design */
 .contact-form {
@@ -1055,9 +1035,7 @@ h2 em {
 }
 
 
-/* =========================================
-   14. FOOTER
-========================================= */
+/* FOOTER */
 
 .footer {
     background: #062d1b;
@@ -1125,9 +1103,7 @@ h2 em {
 }
 
 
-/* =========================================
-   15. IMAGE LIGHTBOX
-========================================= */
+/* IMAGE LIGHTBO */
 
 .lightbox {
     position: fixed;
@@ -1162,9 +1138,7 @@ h2 em {
 }
 
 
-/* =========================================
-   16. TABLET RESPONSIVENESS
-========================================= */
+/* TABLET RESPONSIVENESS */
 
 @media (max-width: 1000px) {
 
@@ -1199,9 +1173,7 @@ h2 em {
 }
 
 
-/* =========================================
-   17. MOBILE RESPONSIVENESS
-========================================= */
+/* MOBILE RESPONSIVENESS */
 
 @media (max-width: 760px) {
 
@@ -1520,9 +1492,7 @@ h2 em {
 }
 
 
-/* =========================================
-   18. VERY SMALL MOBILE SCREENS
-========================================= */
+/* VERY SMALL MOBILE SCREENS */
 
 @media (max-width: 380px) {
 
