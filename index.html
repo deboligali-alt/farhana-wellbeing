@@ -21,10 +21,28 @@
 
 <body>
 
+
   <!-- Announcement bar -->
-  <div class="announcement">
-    <span>...Empowering Communities, Improving Lives</span>
+  <div class="announcement" aria-label="Foundation announcement">
+
+    <div class="announcement-track">
+
+      <span class="announcement-item">
+        ✳ Empowering Communities, Improving Lives
+      </span>
+
+      <span class="announcement-item" aria-hidden="true">
+        ✳ Empowering Communities, Improving Lives
+      </span>
+
+      <span class="announcement-item" aria-hidden="true">
+        ✳ Empowering Communities, Improving Lives
+      </span>
+
+    </div>
+
   </div>
+
 
   <!-- Website header and navigation -->
   <header class="site-header" id="top">
@@ -563,17 +581,22 @@
 
         <label>
           Your name
-          <input name="name" required placeholder="Enter your name">
+          <input type="text" name="name" required placeholder="Enter your name">
+        </label>
+
+        <label>
+          Your email
+          <input type="email" name="email" required placeholder="Enter your email address">
         </label>
 
         <label>
           How would you like to connect?
           <select name="reason" required>
             <option value="">Choose an option</option>
-            <option>Volunteer</option>
-            <option>Partnership</option>
-            <option>Donation / Support</option>
-            <option>General enquiry</option>
+            <option value="Volunteer">Volunteer</option>
+            <option value="Partnership">Partnership</option>
+            <option value="Donation / Support">Donation / Support</option>
+            <option value="General enquiry">General enquiry</option>
           </select>
         </label>
 
@@ -593,7 +616,9 @@
         </p>
 
         <p class="form-status" aria-live="polite"></p>
+
       </form>
+
 
     </section>
 
@@ -664,7 +689,8 @@
   </div>
 
   <!-- JavaScript file -->
-  <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="script.js" defer></script>
 
 </body>
 

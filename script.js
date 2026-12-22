@@ -168,17 +168,14 @@ function renderVideoGallery() {
 }
 
 // 7. CONTACT FORM
-// CONTACT FORM EMAIL DELIVERY
+// EMAILJS EMAIL DELIVERY
 
 async function handleContactFormSubmit(event) {
-
     event.preventDefault();
 
     if (!contactForm.reportValidity()) {
         return;
     }
-
-    const formData = new FormData(contactForm);
 
     const statusMessage =
         contactForm.querySelector('.form-status');
@@ -186,61 +183,31 @@ async function handleContactFormSubmit(event) {
     const submitButton =
         contactForm.querySelector('button[type="submit"]');
 
+    if (!statusMessage || !submitButton) {
+        console.error('Contact form elements are missing.');
+        return;
+    }
+
     const originalButtonHTML = submitButton.innerHTML;
 
     // Prevent multiple submissions
     submitButton.disabled = true;
-    submitButton.querySelector('.button-text').textContent = 'Sending...';
+    submitButton.textContent = 'Sending...';
 
     statusMessage.textContent = 'Sending your enquiry...';
 
-    const emailData = {
-
-        name: formData.get('name'),
-
-        email: formData.get('email'),
-
-        reason: formData.get('reason'),
-
-        message: formData.get('message'),
-
-        _replyto: formData.get('email'),
-
-        _subject:
-            `Website enquiry: ${formData.get('reason')}`,
-
-        _template: 'table',
-
-        _honey: formData.get('_honey')
-
-    };
-
     try {
-
-        const response = await fetch(
-            'https://formsubmit.co/ajax/farhanawellbeingfoundation@gmail.com',
+        // Send the form directly through EmailJS
+        const response = await emailjs.sendForm(
+            'service_11e3hvi',
+            'template_tiu13ij',
+            contactForm,
             {
-                method: 'POST',
-
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-
-                body: JSON.stringify(emailData)
+                publicKey: 'BLjq-m2M0eOIHlaD9'
             }
         );
 
-        const result = await response.json();
-
-        if (!response.ok || result.success !== true &&
-            result.success !== 'true') {
-
-            throw new Error(
-                result.message || 'Unable to send your enquiry.'
-            );
-
-        }
+        console.log('EmailJS response:', response);
 
         statusMessage.textContent =
             'Your message has been sent successfully. Thank you for contacting Farhana Wellbeing Foundation!';
@@ -248,20 +215,17 @@ async function handleContactFormSubmit(event) {
         contactForm.reset();
 
     } catch (error) {
-
-        console.error('Email submission error:', error);
+        console.error('EmailJS submission error:', error);
 
         statusMessage.textContent =
-            'We could not send your message. Please try again or email farhanawellbeingfoundation@gmail.com directly.';
+            'Sorry, we could not send your message. Please try again or email farhanawellbeingfoundation@gmail.com directly.';
 
     } finally {
-
         submitButton.disabled = false;
         submitButton.innerHTML = originalButtonHTML;
-
     }
-
 }
+
 
 
 // 2. ANIMATED IMPACT COUNTERS
