@@ -1789,3 +1789,132 @@ h2 em {
         transform: none;
     }
 }
+
+/* =====================================
+   CONTACT SOCIAL MEDIA AND EMAIL
+===================================== */
+
+.social-handle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 25px;
+}
+
+.social-handle .social-account {
+    flex: 0 0 100%;
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green);
+    overflow-wrap: anywhere;
+}
+
+.contact-email {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 15px;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.contact-email:hover {
+    color: var(--leaf);
+}
+
+.email-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #e9f2e9;
+    color: var(--green);
+}
+
+/* Footer email */
+
+.footer-email {
+    display: inline-block;
+    max-width: 100%;
+    color: var(--gold) !important;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    text-decoration: none;
+}
+
+.footer-email:hover {
+    text-decoration: underline;
+}
+
+/* Contact form */
+
+.honeypot {
+    position: absolute !important;
+    left: -9999px !important;
+    width: 1px !important;
+    height: 1px !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.contact-form button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.contact-form .form-status {
+    overflow-wrap: anywhere;
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 760px) {
+
+    .social-handle {
+        gap: 10px;
+    }
+
+    .social-handle .social-account {
+        font-size: 13px;
+    }
+
+    .contact-email {
+        font-size: 13px;
+        align-items: flex-start;
+    }
+
+    .footer-news {
+        min-width: 0;
+    }
+
+    .footer-email {
+        font-size: 12px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .contact-email {
+        font-size: 12px;
+    }
+
+    .social-handle .social-link {
+        width: 40px;
+        height: 40px;
+    }
+
+}
