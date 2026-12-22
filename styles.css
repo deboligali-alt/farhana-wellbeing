@@ -1,4 +1,4 @@
-/*  BRAND COLOURS AND GLOBAL SETTINGS */
+/* BRAND COLOURS AND GLOBAL SETTINGS */
 
 :root {
     --green: #075b2b;
@@ -998,7 +998,7 @@ h2 em {
     padding: 14px;
     border: 1px solid #dfe5dc;
     background: white;
-    border-radius: 3px;
+    border-radius: 4px;
     font: 14px var(--font);
     color: var(--ink);
     outline: none;
@@ -1008,6 +1008,7 @@ h2 em {
 .contact-form select:focus,
 .contact-form textarea:focus {
     border-color: var(--leaf);
+    box-shadow: 0 0 0 3px #16833b18;
 }
 
 .contact-form textarea {
@@ -1018,28 +1019,28 @@ h2 em {
     background: var(--green);
     color: white;
     width: 100%;
-    margin-top: 5px;
 }
 
-.form-note,
-.form-status {
-    font-size: 12px;
+.form-note {
     color: var(--muted);
-    line-height: 1.6;
-    margin-top: 12px;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 15px;
 }
 
 .form-status {
     color: var(--green);
-    font-weight: 700;
+    font-size: 13px;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
 }
 
 
 /* FOOTER */
 
 .footer {
-    background: #062d1b;
-    color: #eaf2eb;
+    background: var(--deep);
+    color: white;
     padding-top: 60px;
 }
 
@@ -1103,7 +1104,7 @@ h2 em {
 }
 
 
-/* IMAGE LIGHTBO */
+/* IMAGE LIGHTBOX */
 
 .lightbox {
     position: fixed;
@@ -1135,6 +1136,114 @@ h2 em {
     color: white;
     font-size: 42px;
     cursor: pointer;
+}
+
+
+/* MISSION, VISION AND STORY SECTIONS */
+
+.mission-vision-section {
+    background: var(--cream);
+    padding-top: 70px;
+    padding-bottom: 70px;
+}
+
+.mission-vision-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.mission-card,
+.vision-card {
+    padding: 38px;
+    border-radius: 8px;
+}
+
+.mission-card {
+    background: #ffffff;
+    border: 1px solid var(--line);
+}
+
+.vision-card {
+    background: var(--deep);
+    color: #ffffff;
+}
+
+.mission-card h2,
+.vision-card h2,
+.story-heading h2 {
+    font-size: clamp(27px, 3vw, 38px);
+    margin: 14px 0;
+}
+
+.mission-card p,
+.vision-card p,
+.story-copy p {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.vision-card p {
+    color: #d0ded3;
+}
+
+.story-section {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 70px;
+    align-items: start;
+}
+
+.story-heading h2 em {
+    color: var(--leaf);
+    font-style: normal;
+}
+
+.story-copy p+p {
+    margin-top: 18px;
+}
+
+.impact-numbers {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.impact-numbers .impact-intro {
+    grid-column: span 3;
+}
+
+.impact-numbers .impact-item {
+    border-left: 0;
+    border-top: 1px solid #dce4d9;
+    padding: 18px 0 0;
+}
+
+.impact-number {
+    font: 800 34px var(--display);
+    color: var(--green);
+    line-height: 1.2;
+}
+
+.project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 900px;
+}
+
+.project-card .programme-image {
+    height: 290px;
+}
+
+.project-card .programme-body p {
+    min-height: 0;
+}
+
+.social-handle .instagram {
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+}
+
+.social-handle .instagram svg {
+    fill: none;
+    stroke: currentColor;
 }
 
 
@@ -1461,6 +1570,37 @@ h2 em {
         grid-column: span 2;
     }
 
+    .mission-vision-grid,
+    .story-section {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .mission-card,
+    .vision-card {
+        padding: 28px 23px;
+    }
+
+    .story-section {
+        gap: 18px;
+    }
+
+    .impact-numbers {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .impact-numbers .impact-intro {
+        grid-column: span 2;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card .programme-image {
+        height: 220px;
+    }
+
     /* Contact */
     .contact-section {
         grid-template-columns: 1fr;
@@ -1526,5 +1666,126 @@ h2 em {
 
     .join-card:last-child {
         grid-column: auto;
+    }
+}
+
+/* ==================================
+   ANIMATED IMPACT SECTION
+================================== */
+
+.impact-numbers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    padding-top: 65px;
+    padding-bottom: 65px;
+}
+
+.impact-numbers .impact-intro {
+    grid-column: 1 / -1;
+    margin-bottom: 12px;
+}
+
+.impact-intro p {
+    max-width: 520px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+.impact-numbers .impact-item {
+    min-height: 145px;
+    padding: 25px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    border-top: 1px solid var(--line);
+
+    opacity: 0;
+    transform: translateY(22px);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease,
+        box-shadow 0.3s ease;
+}
+
+.impact-numbers .impact-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.impact-numbers .impact-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 50, 25, 0.08);
+}
+
+.impact-number {
+    display: block;
+    font-family: var(--display);
+    font-size: clamp(36px, 5vw, 48px);
+    font-weight: 800;
+    color: var(--green);
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.impact-numbers .impact-item small {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+/* Stagger the appearance of the cards */
+
+.impact-numbers .impact-item:nth-of-type(2) {
+    transition-delay: 0.1s;
+}
+
+.impact-numbers .impact-item:nth-of-type(3) {
+    transition-delay: 0.2s;
+}
+
+.impact-numbers .impact-item:nth-of-type(4) {
+    transition-delay: 0.3s;
+}
+
+.impact-numbers .impact-item:nth-of-type(5) {
+    transition-delay: 0.4s;
+}
+
+.impact-numbers .impact-item:nth-of-type(6) {
+    transition-delay: 0.5s;
+}
+
+/* Mobile layout */
+
+@media (max-width: 760px) {
+    .impact-numbers {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .impact-numbers .impact-intro {
+        grid-column: 1 / -1;
+    }
+
+    .impact-numbers .impact-item {
+        min-height: 125px;
+        padding: 18px;
+    }
+
+    .impact-number {
+        font-size: 36px;
+    }
+}
+
+/* Respect visitors who prefer reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .impact-numbers .impact-item {
+        transition: none;
+        transform: none;
     }
 }
