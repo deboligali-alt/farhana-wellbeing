@@ -170,12 +170,11 @@ function renderVideoGallery() {
 // 7. CONTACT FORM
 // EMAILJS EMAIL DELIVERY
 
+
 async function handleContactFormSubmit(event) {
     event.preventDefault();
 
-    if (!contactForm.reportValidity()) {
-        return;
-    }
+    if (!contactForm.reportValidity()) return;
 
     const statusMessage =
         contactForm.querySelector('.form-status');
@@ -183,42 +182,48 @@ async function handleContactFormSubmit(event) {
     const submitButton =
         contactForm.querySelector('button[type="submit"]');
 
-    if (!statusMessage || !submitButton) {
-        console.error('Contact form elements are missing.');
-        return;
-    }
-
     const originalButtonHTML = submitButton.innerHTML;
 
-    // Prevent multiple submissions
     submitButton.disabled = true;
-    submitButton.textContent = 'Sending...';
+    submitButton.querySelector('.button-text').textContent = 'Sending...';
 
     statusMessage.textContent = 'Sending your enquiry...';
 
     try {
-        // Send the form directly through EmailJS
-        const response = await emailjs.sendForm(
-            'service_11e3hvi',
-            'template_tiu13ij',
-            contactForm,
+        const formData = new FormData(contactForm);
+
+        const emailData = Object.fromEntries(formData.entries());
+
+        const response = await fetch(
+            'https://formsubmit.co/ajax/farhanawellbeingfoundation@gmail.com',
             {
-                publicKey: 'BLjq-m2M0eOIHlaD9'
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(emailData)
             }
         );
 
-        console.log('EmailJS response:', response);
+        const result = await response.json();
+
+        if (!response.ok || result.success === false) {
+            throw new Error(
+                result.message || 'Unable to send your enquiry.'
+            );
+        }
 
         statusMessage.textContent =
-            'Your message has been sent successfully. Thank you for contacting Farhana Wellbeing Foundation!';
+            'Your message has been submitted successfully. Thank you for contacting Farhana Wellbeing Foundation!';
 
         contactForm.reset();
 
     } catch (error) {
-        console.error('EmailJS submission error:', error);
+        console.error('FormSubmit error:', error);
 
         statusMessage.textContent =
-            'Sorry, we could not send your message. Please try again or email farhanawellbeingfoundation@gmail.com directly.';
+            'Sorry, your message could not be sent. Please try again or email farhanawellbeingfoundation@gmail.com directly.';
 
     } finally {
         submitButton.disabled = false;

@@ -570,9 +570,18 @@
       </div>
 
       <!-- Contact form -->
-      <form class="contact-form" id="contactForm">
+      <form class="contact-form" id="contactForm"
+        action="https://formsubmit.co/ajax/farhanawellbeingfoundation@gmail.com" method="POST">
 
+        <!-- Spam protection -->
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="honeypot">
+
+        <!-- Email settings -->
+        <input type="hidden" name="_subject" value="New Enquiry - Farhana Wellbeing Foundation">
+
+        <input type="hidden" name="_template" value="table">
+
+        <input type="hidden" name="_captcha" value="true">
 
         <div class="form-top">
           <span>CONTACT THE FOUNDATION</span>
@@ -618,6 +627,7 @@
         <p class="form-status" aria-live="polite"></p>
 
       </form>
+
 
 
     </section>
