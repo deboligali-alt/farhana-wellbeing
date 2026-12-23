@@ -190,46 +190,34 @@ async function handleContactFormSubmit(event) {
     statusMessage.textContent = 'Sending your enquiry...';
 
     try {
-        const formData = new FormData(contactForm);
 
-        const emailData = Object.fromEntries(formData.entries());
-
-        const response = await fetch(
-            'https://formsubmit.co/ajax/farhanawellbeingfoundation@gmail.com',
+        await emailjs.sendForm(
+            'service_z7wax84',
+            'template_tiu13ij',
+            contactForm,
             {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify(emailData)
+                publicKey: 'BLjq-m2M0eOIHlaD9'
             }
         );
 
-        const result = await response.json();
-
-        if (!response.ok || result.success === false) {
-            throw new Error(
-                result.message || 'Unable to send your enquiry.'
-            );
-        }
 
         statusMessage.textContent =
-            'Your message has been submitted successfully. Thank you for contacting Farhana Wellbeing Foundation!';
+            'Your message has been sent successfully. Thank you for contacting Farhana Wellbeing Foundation!';
 
         contactForm.reset();
 
     } catch (error) {
-        console.error('FormSubmit error:', error);
+        console.error('EmailJS error:', error);
 
         statusMessage.textContent =
-            'Sorry, your message could not be sent. Please try again or email farhanawellbeingfoundation@gmail.com directly.';
+            'Sorry, we could not send your message. Please try again.';
 
     } finally {
         submitButton.disabled = false;
         submitButton.innerHTML = originalButtonHTML;
     }
 }
+
 
 
 
